@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -235,6 +232,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Players to assign'**
   String get assignPlayers;
+
+  /// No description provided for @randomTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomize'**
+  String get randomTeams;
 
   /// No description provided for @removeFromTeam.
   ///
@@ -440,11 +443,17 @@ abstract class AppLocalizations {
   /// **'End'**
   String get endGameAction;
 
-  /// No description provided for @maxPlayers.
+  /// No description provided for @playersCounter.
   ///
   /// In en, this message translates to:
-  /// **'Maximum 7 players'**
-  String get maxPlayers;
+  /// **'{count}/{max} players maximum'**
+  String playersCounter(int count, int max);
+
+  /// No description provided for @addAtLeastOnePlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one player'**
+  String get addAtLeastOnePlayer;
 
   /// No description provided for @playerIndex.
   ///
@@ -505,6 +514,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Player name'**
   String get playerNameHint;
+
+  /// No description provided for @frequentPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent players'**
+  String get frequentPlayers;
+
+  /// No description provided for @searchPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or create a player'**
+  String get searchPlayer;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @createPlayerNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Create \"{name}\"'**
+  String createPlayerNamed(String name);
 
   /// No description provided for @gamesCount.
   ///

@@ -25,6 +25,7 @@
   "teamTotal": "Team total",
   "addTeam": "Add a team",
   "assignPlayers": "Players to assign",
+  "randomTeams": "Randomize",
   "removeFromTeam": "Drop here to remove from team",
   "removeTeams": "Remove teams",
   "teamsOff": "Inactive",
@@ -93,7 +94,14 @@
   "endGame": "End game",
   "endGameAction": "End",
 
-  "maxPlayers": "Maximum 7 players",
+  "playersCounter": "{count}/{max} players maximum",
+  "@playersCounter": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "max": {"type": "int"}
+    }
+  },
+  "addAtLeastOnePlayer": "Add at least one player",
   "playerIndex": "Player {index}",
   "@playerIndex": {
     "placeholders": {
@@ -115,6 +123,15 @@
   },
   "duplicateName": "This name already exists",
   "playerNameHint": "Player name",
+  "frequentPlayers": "Frequent players",
+  "searchPlayer": "Search or create a player",
+  "done": "Done",
+  "createPlayerNamed": "Create \"{name}\"",
+  "@createPlayerNamed": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
 
   "gamesCount": "{count, plural, =1{1 game} other{{count} games}}",
   "@gamesCount": {
