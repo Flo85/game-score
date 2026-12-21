@@ -1486,14 +1486,19 @@ class $$GamesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (gamePlayersRefs)
-                    await $_getPrefetchedData<Game, $GamesTable, GamePlayer>(
+                    await $_getPrefetchedDataByColumns<
+                      Game,
+                      $GamesTable,
+                      GamePlayer,
+                      $GamePlayersTable
+                    >(
                       currentTable: table,
                       referencedTable: $$GamesTableReferences
                           ._gamePlayersRefsTable(db),
                       managerFromTypedResult: (p0) =>
                           $$GamesTableReferences(db, table, p0).gamePlayersRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.gameId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'game_id',
                       typedResults: items,
                     ),
                 ];
