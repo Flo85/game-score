@@ -80,6 +80,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get assignPlayers => 'Joueurs à assigner';
 
   @override
+  String get randomTeams => 'Au hasard';
+
+  @override
   String get removeFromTeam => 'Déposer ici pour retirer de l\'équipe';
 
   @override

@@ -233,6 +233,12 @@ abstract class AppLocalizations {
   /// **'Players to assign'**
   String get assignPlayers;
 
+  /// No description provided for @randomTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomize'**
+  String get randomTeams;
+
   /// No description provided for @removeFromTeam.
   ///
   /// In en, this message translates to:

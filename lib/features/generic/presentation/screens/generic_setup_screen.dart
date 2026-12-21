@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import '../../../../presentation/widgets/setup_player_list.dart';
 import '../../../../presentation/widgets/start_fab.dart';
 import '../../domain/models.dart';
 import '../../domain/providers.dart';
+import '../../domain/team_assignment.dart';
 import '../../../../presentation/screens/history_screen.dart';
 import 'generic_game_screen.dart';
 
@@ -349,6 +351,13 @@ class _TeamsDialogState extends State<_TeamsDialog> {
     });
   }
 
+  void _randomize() {
+    setState(() {
+      _playerTeams = assignPlayersRandomly(widget.players, _teams, Random());
+      _selectedPlayerId = null;
+    });
+  }
+
   void _tapPlayer(String playerId) {
     setState(() {
       _selectedPlayerId = _selectedPlayerId == playerId ? null : playerId;
@@ -432,8 +441,20 @@ class _TeamsDialogState extends State<_TeamsDialog> {
               ),
               // ── Joueurs non assignés (toujours visible) ────────────────
               const Divider(height: 20),
-              Text(l.assignPlayers, style: const TextStyle(color: Colors.grey, fontSize: 13)),
-              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(l.assignPlayers, style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                  ),
+                  TextButton.icon(
+                    onPressed: widget.players.isEmpty || _teams.isEmpty ? null : _randomize,
+                    icon: const Icon(Icons.shuffle, size: 16),
+                    label: Text(l.randomTeams),
+                    style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
               DragTarget<String>(
                 onAcceptWithDetails: (d) => _assign(d.data, null),
                 builder: (_, candidates, __) {

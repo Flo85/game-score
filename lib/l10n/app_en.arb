@@ -25,6 +25,7 @@
   "teamTotal": "Team total",
   "addTeam": "Add a team",
   "assignPlayers": "Players to assign",
+  "randomTeams": "Randomize",
   "removeFromTeam": "Drop here to remove from team",
   "removeTeams": "Remove teams",
   "teamsOff": "Inactive",
